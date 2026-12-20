@@ -1,0 +1,19 @@
+# Foundry frontend: React 18 + Vite + Tailwind SPA living in ./frontend (npm, package-lock.json).
+# The build command installs dependencies itself so it works even when the
+# build environment has not run an install step first.
+# The Express API in ./backend is not built or deployed by this config.
+
+[build]
+  base = "frontend"
+  command = "npm ci && npm run build"
+  publish = "dist"
+
+  [build.environment]
+    NODE_VERSION = "22"
+
+# React Router (BrowserRouter) uses client-side routes, so serve index.html for
+# any path that doesn't match a built file (e.g. /dashboard, /items/123 on refresh).
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
